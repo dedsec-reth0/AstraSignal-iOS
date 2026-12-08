@@ -135,6 +135,48 @@ class PrivacySettingsViewController: OWSTableViewController2 {
         ))
         contents.add(astraSection)
 
+        // AstraSignal P9: clipboard protection.
+        let astraClipboardSection = OWSTableSection()
+        astraClipboardSection.footerTitle = OWSLocalizedString(
+            "ASTRA_SETTINGS_CLIPBOARD_FOOTER",
+            comment: "Footer explaining the AstraSignal clipboard settings.",
+        )
+        astraClipboardSection.add(.switch(
+            withText: OWSLocalizedString(
+                "ASTRA_SETTINGS_CLIPBOARD_EXPIRE",
+                comment: "Label for the AstraSignal setting that removes what the app copies from the clipboard after a minute.",
+            ),
+            isOn: {
+                SSKEnvironment.shared.databaseStorageRef.read { tx in
+                    AstraSettingsStore.isClipboardExpireEnabled(tx: tx)
+                }
+            },
+            actionBlock: { uiSwitch in
+                let isOn = uiSwitch.isOn
+                SSKEnvironment.shared.databaseStorageRef.write { tx in
+                    AstraSettingsStore.setClipboardExpireEnabled(isOn, tx: tx)
+                }
+            },
+        ))
+        astraClipboardSection.add(.switch(
+            withText: OWSLocalizedString(
+                "ASTRA_SETTINGS_CLIPBOARD_LOCAL_ONLY",
+                comment: "Label for the AstraSignal setting that keeps what the app copies off the user's other devices.",
+            ),
+            isOn: {
+                SSKEnvironment.shared.databaseStorageRef.read { tx in
+                    AstraSettingsStore.isClipboardLocalOnlyEnabled(tx: tx)
+                }
+            },
+            actionBlock: { uiSwitch in
+                let isOn = uiSwitch.isOn
+                SSKEnvironment.shared.databaseStorageRef.write { tx in
+                    AstraSettingsStore.setClipboardLocalOnlyEnabled(isOn, tx: tx)
+                }
+            },
+        ))
+        contents.add(astraClipboardSection)
+
         let disappearingMessagesSection = OWSTableSection()
         disappearingMessagesSection.footerTitle = OWSLocalizedString(
             "SETTINGS_DISAPPEARING_MESSAGES_FOOTER",

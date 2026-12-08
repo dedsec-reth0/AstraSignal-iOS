@@ -21,6 +21,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil,
     ) -> Bool {
+        // AstraSignal P9: watches what the app copies; it reads its settings only once the app is ready.
+        AstraClipboardObserver.shared.start()
         return lifecycleManager.didFinishLaunching(launchOptions: launchOptions)
     }
 

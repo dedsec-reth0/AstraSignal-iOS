@@ -26,4 +26,27 @@ public enum AstraSettingsStore {
     public static func setStripLinkTrackersEnabled(_ isEnabled: Bool, tx: DBWriteTransaction) {
         store.writeValue(isEnabled, forKey: stripLinkTrackersKey, tx: tx)
     }
+
+    // MARK: - P9: clipboard protection
+
+    private static let clipboardExpireKey = "P9.clipboardExpire"
+    private static let clipboardLocalOnlyKey = "P9.clipboardLocalOnly"
+
+    /// What the app copies leaves the clipboard after `AstraClipboard.expiration`. Off by default, as in AstraGram.
+    public static func isClipboardExpireEnabled(tx: DBReadTransaction) -> Bool {
+        store.fetchValue(Bool.self, forKey: clipboardExpireKey, tx: tx) ?? false
+    }
+
+    public static func setClipboardExpireEnabled(_ isEnabled: Bool, tx: DBWriteTransaction) {
+        store.writeValue(isEnabled, forKey: clipboardExpireKey, tx: tx)
+    }
+
+    /// What the app copies is not handed to the user's other devices (Universal Clipboard). Off by default.
+    public static func isClipboardLocalOnlyEnabled(tx: DBReadTransaction) -> Bool {
+        store.fetchValue(Bool.self, forKey: clipboardLocalOnlyKey, tx: tx) ?? false
+    }
+
+    public static func setClipboardLocalOnlyEnabled(_ isEnabled: Bool, tx: DBWriteTransaction) {
+        store.writeValue(isEnabled, forKey: clipboardLocalOnlyKey, tx: tx)
+    }
 }
