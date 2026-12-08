@@ -48,6 +48,8 @@ public class OWSWindow: UIWindow {
         case .system:
             overrideUserInterfaceStyle = .unspecified
         }
+        // AstraSignal V1: in Monochrome, system controls take black / white instead of the default blue.
+        tintColor = AstraAppearance.isMonochrome ? UIColor.Signal.astraMonochromeAccent : nil
     }
 
     override public func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {

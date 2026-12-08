@@ -69,7 +69,11 @@ extension UIColor.Signal {
     // MARK: Accent
 
     public static var ultramarine: UIColor {
-        UIColor.byRGBHex(
+        // AstraSignal V1: Monochrome turns Signal's accent into black (light) / white (dark).
+        if AstraAppearance.isMonochrome {
+            return UIColor.Signal.astraMonochromeAccent
+        }
+        return UIColor.byRGBHex(
             light: 0x2267F5,
             lightHighContrast: 0x0A43B9,
             dark: 0x2D70FA,
@@ -123,6 +127,11 @@ extension UIColor.Signal {
     }
 
     public static var accent: UIColor { ultramarine }
+
+    /// AstraSignal V1: the accent in Monochrome.
+    public static var astraMonochromeAccent: UIColor {
+        UIColor(light: .black, dark: .white)
+    }
 
     public static var link: UIColor { ultramarine }
 

@@ -131,7 +131,12 @@ public struct ConversationStyle {
         self.hasWallpaper = hasWallpaper
         self.shouldDimWallpaperInDarkMode = shouldDimWallpaperInDarkMode
         self.chatColorSetting = chatColor
-        self.chatColorValue = chatColor.asValue
+        // AstraSignal V1: Monochrome draws your bubbles black (light) / dark gray (dark) whatever the chat color is.
+        if AstraAppearance.isMonochrome {
+            self.chatColorValue = .solidColor(color: Theme.isDarkThemeEnabled ? UIColor(rgbHex: 0x3A3A3C) : UIColor(rgbHex: 0x111111))
+        } else {
+            self.chatColorValue = chatColor.asValue
+        }
 
         if type == .messageDetails {
             gutterLeading = 0

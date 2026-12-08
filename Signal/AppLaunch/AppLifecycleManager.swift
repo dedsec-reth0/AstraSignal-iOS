@@ -83,7 +83,15 @@ final class AppLifecycleManager: NSObject, UNUserNotificationCenterDelegate {
             return
         }
 
-        appReadiness.runNowOrWhenAppDidBecomeReadySync { self.handleActivation() }
+        appReadiness.runNowOrWhenAppDidBecomeReadySync {
+            // AstraSignal design settings (V1): kept in memory for drawing; redraw when they changed.
+            let changed = SSKEnvironment.shared.databaseStorageRef.read { AstraAppearance.reload(tx: $0) }
+            if changed {
+                Theme.setupAppearance()
+                NotificationCenter.default.post(name: .themeDidChange, object: nil)
+            }
+            self.handleActivation()
+        }
 
         // Clear all notifications whenever we become active.
         // When opening the app from a notification,

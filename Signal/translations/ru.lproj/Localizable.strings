@@ -361,6 +361,12 @@
 /* Variable aspect ratio, eg 3:4. %1$@ and %2$@ are numbers. */
 "ASPECT_RATIO_X_BY_Y" = "%1$@:%2$@";
 
+/* AstraSignal: switch for the Monochrome look (black, white and grays). */
+"ASTRA_MONOCHROME" = "Монохром";
+
+/* AstraSignal: footer explaining the Monochrome look. */
+"ASTRA_MONOCHROME_FOOTER" = "Чёрный, белый и оттенки серого вместо синего цвета Signal: кнопки, ссылки, переключатели и ваши сообщения. Красный остаётся для действий, которые что-то удаляют.";
+
 /* AstraSignal: footer explaining 'keep deleted messages'. */
 "ASTRA_DELETED_FOOTER" = "Если собеседник удалит сообщение у всех, оно останется в чате с отметкой «удалено» и сохранится в журнале на этом устройстве. Ваши собственные удаления работают как обычно.";
 

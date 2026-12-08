@@ -102,4 +102,17 @@ public enum AstraSettingsStore {
     public static func setKeepDeletedMessagesEnabled(_ isEnabled: Bool, tx: DBWriteTransaction) {
         store.writeValue(isEnabled, forKey: keepDeletedMessagesKey, tx: tx)
     }
+
+    // MARK: - V1: monochrome
+
+    private static let monochromeKey = "V1.monochrome"
+
+    /// Off by default. Read through AstraAppearance, which keeps it in memory for drawing.
+    public static func isMonochromeEnabled(tx: DBReadTransaction) -> Bool {
+        store.fetchValue(Bool.self, forKey: monochromeKey, tx: tx) ?? false
+    }
+
+    static func setMonochromeEnabled(_ isEnabled: Bool, tx: DBWriteTransaction) {
+        store.writeValue(isEnabled, forKey: monochromeKey, tx: tx)
+    }
 }

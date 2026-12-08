@@ -69,6 +69,23 @@ final class AppearanceSettingsTableViewController: OWSTableViewController2 {
 
         contents.add(firstSection)
 
+        // AstraSignal design (section V in docs/ASTRASIGNAL_FEATURE_CHECKLIST.md).
+        let astraSection = OWSTableSection()
+        astraSection.headerTitle = OWSLocalizedString("ASTRA_SETTINGS_SECTION_TITLE", comment: "Header for AstraSignal's own section in the privacy settings.")
+        astraSection.footerTitle = OWSLocalizedString("ASTRA_MONOCHROME_FOOTER", comment: "AstraSignal: footer explaining the Monochrome look.")
+        astraSection.add(.switch(
+            withText: OWSLocalizedString("ASTRA_MONOCHROME", comment: "AstraSignal: switch for the Monochrome look (black, white and grays)."),
+            isOn: { AstraAppearance.isMonochrome },
+            actionBlock: { [weak self] uiSwitch in
+                let isOn = uiSwitch.isOn
+                SSKEnvironment.shared.databaseStorageRef.write { AstraAppearance.setMonochrome(isOn, tx: $0) }
+                Theme.setupAppearance()
+                NotificationCenter.default.post(name: .themeDidChange, object: nil)
+                self?.updateTableContents()
+            },
+        ))
+        contents.add(astraSection)
+
         // TODO iOS 13 – maybe expose the preferred language settings here to match android
         // It not longer seems to exist in iOS 13.1 so not sure if Apple got rid of it
         // or it has just temporarily been disabled.

@@ -39,6 +39,10 @@ public final class Theme {
         // Tint color for template images and accessory checkmarks in table view cells.
         UITableViewCell.appearance().tintColor = .Signal.label
 
+        // AstraSignal V1: switches turn black (light) / gray (dark) instead of green in Monochrome. Switches already
+        // on screen keep their color until they are created again.
+        UISwitch.appearance().onTintColor = AstraAppearance.isMonochrome ? UIColor(light: .black, dark: UIColor(rgbHex: 0x8E8E93)) : nil
+
         if #unavailable(iOS 26) {
             setupLegacyAppearance()
         }
