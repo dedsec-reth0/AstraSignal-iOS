@@ -177,6 +177,53 @@ class PrivacySettingsViewController: OWSTableViewController2 {
         ))
         contents.add(astraClipboardSection)
 
+        // AstraSignal Ghost Mode (G2, G3, G6, G7, G8): only stops what this device sends.
+        let astraGhostSection = OWSTableSection()
+        astraGhostSection.headerTitle = OWSLocalizedString("ASTRA_GHOST_TITLE", comment: "AstraSignal: header of the Ghost Mode section in the privacy settings.")
+        astraGhostSection.footerTitle = OWSLocalizedString("ASTRA_GHOST_FOOTER", comment: "AstraSignal: footer explaining Ghost Mode.")
+        let isHidingReadReceipts = SSKEnvironment.shared.databaseStorageRef.read { AstraSettingsStore.isGhostEnabled(.hideReadReceipts, tx: $0) }
+        for setting in AstraSettingsStore.Ghost.allCases {
+            if setting == .readAfterReply, !isHidingReadReceipts {
+                continue
+            }
+            astraGhostSection.add(.switch(
+                withText: Self.astraGhostTitle(setting),
+                isOn: {
+                    SSKEnvironment.shared.databaseStorageRef.read { AstraSettingsStore.isGhostEnabled(setting, tx: $0) }
+                },
+                actionBlock: { [weak self] uiSwitch in
+                    let isOn = uiSwitch.isOn
+                    SSKEnvironment.shared.databaseStorageRef.write { AstraSettingsStore.setGhostEnabled(setting, isOn, tx: $0) }
+                    if setting == .hideReadReceipts {
+                        self?.updateTableContents()
+                    }
+                },
+            ))
+        }
+        contents.add(astraGhostSection)
+
+        // AstraSignal D1/D2: deleted messages.
+        let astraDeletedSection = OWSTableSection()
+        astraDeletedSection.headerTitle = OWSLocalizedString("ASTRA_DELETED_TITLE", comment: "AstraSignal: header of the deleted messages section in the privacy settings.")
+        astraDeletedSection.footerTitle = OWSLocalizedString("ASTRA_DELETED_FOOTER", comment: "AstraSignal: footer explaining 'keep deleted messages'.")
+        astraDeletedSection.add(.switch(
+            withText: OWSLocalizedString("ASTRA_DELETED_KEEP", comment: "AstraSignal: switch that keeps messages other people delete for everyone."),
+            isOn: {
+                SSKEnvironment.shared.databaseStorageRef.read { AstraSettingsStore.isKeepDeletedMessagesEnabled(tx: $0) }
+            },
+            actionBlock: { uiSwitch in
+                let isOn = uiSwitch.isOn
+                SSKEnvironment.shared.databaseStorageRef.write { AstraSettingsStore.setKeepDeletedMessagesEnabled(isOn, tx: $0) }
+            },
+        ))
+        astraDeletedSection.add(.disclosureItem(
+            withText: OWSLocalizedString("ASTRA_DELETED_LOG_TITLE", comment: "AstraSignal: title of the log of messages other people deleted."),
+            actionBlock: { [weak self] in
+                self?.navigationController?.pushViewController(AstraDeletedMessagesViewController(), animated: true)
+            },
+        ))
+        contents.add(astraDeletedSection)
+
         let disappearingMessagesSection = OWSTableSection()
         disappearingMessagesSection.footerTitle = OWSLocalizedString(
             "SETTINGS_DISAPPEARING_MESSAGES_FOOTER",
@@ -448,6 +495,21 @@ class PrivacySettingsViewController: OWSTableViewController2 {
         contents.add(advancedSection)
 
         self.contents = contents
+    }
+
+    private static func astraGhostTitle(_ setting: AstraSettingsStore.Ghost) -> String {
+        switch setting {
+        case .hideReadReceipts:
+            return OWSLocalizedString("ASTRA_GHOST_READ_RECEIPTS", comment: "AstraSignal Ghost Mode switch: do not send read receipts.")
+        case .readAfterReply:
+            return OWSLocalizedString("ASTRA_GHOST_READ_AFTER_REPLY", comment: "AstraSignal Ghost Mode switch: send read receipts for a chat when replying in it.")
+        case .hideViewedReceipts:
+            return OWSLocalizedString("ASTRA_GHOST_VIEWED", comment: "AstraSignal Ghost Mode switch: do not report played voice messages and opened view-once media.")
+        case .hideStoryViews:
+            return OWSLocalizedString("ASTRA_GHOST_STORY_VIEWS", comment: "AstraSignal Ghost Mode switch: do not report story views.")
+        case .hideTyping:
+            return OWSLocalizedString("ASTRA_GHOST_TYPING", comment: "AstraSignal Ghost Mode switch: do not send typing indicators.")
+        }
     }
 
     private func didToggleReadReceipts(_ sender: UISwitch) {

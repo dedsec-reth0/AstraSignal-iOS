@@ -361,6 +361,60 @@
 /* Variable aspect ratio, eg 3:4. %1$@ and %2$@ are numbers. */
 "ASPECT_RATIO_X_BY_Y" = "%1$@:%2$@";
 
+/* AstraSignal: footer explaining 'keep deleted messages'. */
+"ASTRA_DELETED_FOOTER" = "Если собеседник удалит сообщение у всех, оно останется в чате с отметкой «удалено» и сохранится в журнале на этом устройстве. Ваши собственные удаления работают как обычно.";
+
+/* AstraSignal: footer of a message someone else deleted, kept by the user's choice. Embeds {{ the time label }}. */
+"ASTRA_DELETED_FOOTER_FORMAT" = "Удалено · %@";
+
+/* AstraSignal: switch that keeps messages other people delete for everyone. */
+"ASTRA_DELETED_KEEP" = "Сохранять удалённые сообщения";
+
+/* AstraSignal: button that empties the deleted-messages log. */
+"ASTRA_DELETED_LOG_CLEAR" = "Очистить";
+
+/* AstraSignal: deleted by a group admin. Embeds {{ admin name }} and {{ time }}. */
+"ASTRA_DELETED_LOG_DELETED_BY_ADMIN_FORMAT" = "Удалено администратором %1$@ %2$@";
+
+/* AstraSignal: when the message was deleted. Embeds {{ time }}. */
+"ASTRA_DELETED_LOG_DELETED_FORMAT" = "Удалено %@";
+
+/* AstraSignal: shown when the deleted-messages log is empty. */
+"ASTRA_DELETED_LOG_EMPTY" = "Удалённых сообщений нет. Сообщения, которые собеседники удаляют у всех, сохраняются здесь, если включено «Сохранять удалённые сообщения».";
+
+/* AstraSignal: the deleted message had attachments. */
+"ASTRA_DELETED_LOG_HAS_ATTACHMENTS" = "С вложениями";
+
+/* AstraSignal: the deleted message had no text. */
+"ASTRA_DELETED_LOG_NO_TEXT" = "(без текста)";
+
+/* AstraSignal: title of the log of messages other people deleted. */
+"ASTRA_DELETED_LOG_TITLE" = "Журнал удалённых сообщений";
+
+/* AstraSignal: header of the deleted messages section in the privacy settings. */
+"ASTRA_DELETED_TITLE" = "Удалённые сообщения";
+
+/* AstraSignal: footer explaining Ghost Mode. */
+"ASTRA_GHOST_FOOTER" = "Скрывает то, что делает это устройство, но вы по-прежнему видите действия собеседников. Чтобы видеть их отметки, оставьте включёнными отчёты о прочтении, индикаторы набора и просмотры историй. На связанные устройства не влияет.";
+
+/* AstraSignal Ghost Mode switch: send read receipts for a chat when replying in it. */
+"ASTRA_GHOST_READ_AFTER_REPLY" = "Отмечать прочитанным после ответа";
+
+/* AstraSignal Ghost Mode switch: do not send read receipts. */
+"ASTRA_GHOST_READ_RECEIPTS" = "Не отправлять отчёты о прочтении";
+
+/* AstraSignal Ghost Mode switch: do not report story views. */
+"ASTRA_GHOST_STORY_VIEWS" = "Не сообщать о просмотре историй";
+
+/* AstraSignal: header of the Ghost Mode section in the privacy settings. */
+"ASTRA_GHOST_TITLE" = "Режим невидимки";
+
+/* AstraSignal Ghost Mode switch: do not send typing indicators. */
+"ASTRA_GHOST_TYPING" = "Не показывать, что я печатаю";
+
+/* AstraSignal Ghost Mode switch: do not report played voice messages and opened view-once media. */
+"ASTRA_GHOST_VIEWED" = "Не сообщать о прослушивании голосовых и открытии одноразовых медиа";
+
 /* AstraSignal double tap choice: copy the message's text. */
 "ASTRA_DOUBLE_TAP_COPY" = "Копировать текст";
 

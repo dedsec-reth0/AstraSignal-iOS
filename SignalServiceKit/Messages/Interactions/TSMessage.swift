@@ -389,7 +389,8 @@ public extension TSMessage {
                 throw .invalidDelete
             }
 
-            latestMessage.markMessageAsRemotelyDeleted(transaction: transaction)
+            // AstraSignal D1/D2: a delete sent by someone else (here: a group admin, on the user's own message).
+            astraApplyOrKeepRemoteDelete(latestMessage, deleteAuthorAci: deleteAuthorAci, localAci: localAci, serverTimestamp: serverTimestamp, transaction: transaction)
             return latestMessage
         } else if let incoming = latestMessage as? TSIncomingMessage {
             guard let messageToDeleteServerTimestamp = incoming.serverTimestamp else {
@@ -407,12 +408,30 @@ public extension TSMessage {
                 throw .invalidDelete
             }
 
-            latestMessage.markMessageAsRemotelyDeleted(transaction: transaction)
+            // AstraSignal D1/D2: a delete sent by someone else (the author, or a group admin).
+            astraApplyOrKeepRemoteDelete(latestMessage, deleteAuthorAci: deleteAuthorAci, localAci: localAci, serverTimestamp: serverTimestamp, transaction: transaction)
             return latestMessage
         }
 
         owsFailDebug("Message not incoming or outgoing")
         throw .invalidDelete
+    }
+
+    /// AstraSignal D1/D2: keeps the message (logged and marked) when the user chose to, otherwise deletes it as Signal
+    /// does. Only reached for deletes sent by someone else; the user's own deletes are applied above.
+    private static func astraApplyOrKeepRemoteDelete(
+        _ message: TSMessage,
+        deleteAuthorAci: Aci,
+        localAci: Aci,
+        serverTimestamp: UInt64,
+        transaction: DBWriteTransaction,
+    ) {
+        let isEnabled = AstraSettingsStore.isKeepDeletedMessagesEnabled(tx: transaction)
+        if AstraDeletedMessages.shouldKeep(isEnabled: isEnabled, deleteAuthorAci: deleteAuthorAci, localAci: localAci) {
+            AstraDeletedMessages.keep(message, deleteAuthorAci: deleteAuthorAci, serverTimestamp: serverTimestamp, tx: transaction)
+        } else {
+            message.markMessageAsRemotelyDeleted(transaction: transaction)
+        }
     }
 
     class func tryToRemotelyDeleteMessageAsNonAdmin(

@@ -516,13 +516,20 @@ class CVComponentFooter: CVComponentBase, CVComponent {
         }
 
         let hasBodyAttachments = (interaction as? TSMessage)?.hasBodyAttachments(transaction: tx) ?? false
-        let timestampText = Self.timestampText(
+        var timestampText = Self.timestampText(
             forInteraction: interaction,
             originalTimestamp: originalTimestamp,
             shouldUseLongFormat: false,
             hasBodyAttachments: hasBodyAttachments,
             adminDeleteRecipientStates: adminDeleteRecipientStates,
         )
+        // AstraSignal D2: a message someone else deleted, kept by the user's choice.
+        if AstraDeletedMessages.isKept(messageUniqueId: interaction.uniqueId, tx: tx) {
+            timestampText = String(
+                format: OWSLocalizedString("ASTRA_DELETED_FOOTER_FORMAT", comment: "AstraSignal: footer of a message someone else deleted, kept by the user's choice. Embeds {{ the time label }}."),
+                timestampText,
+            )
+        }
 
         var statusIndicator: StatusIndicator?
         var accessibilityLabel: String?

@@ -274,6 +274,10 @@ public class TypingIndicatorsImpl: NSObject, TypingIndicators {
                 do {
                     let databaseStorage = SSKEnvironment.shared.databaseStorageRef
                     let sendMessagePromise = await databaseStorage.awaitableWrite { transaction -> Promise<Void> in
+                        // AstraSignal Ghost Mode (G7): others are not told; this device still sees them.
+                        if AstraSettingsStore.isGhostEnabled(.hideTyping, tx: transaction) {
+                            return .value(())
+                        }
                         guard let thread = TSThread.fetchViaCache(uniqueId: threadUniqueId, transaction: transaction) else {
                             return .value(())
                         }

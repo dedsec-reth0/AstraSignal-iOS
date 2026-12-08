@@ -144,11 +144,20 @@ public class OWSReceiptManager: NSObject {
                 return
             }
             if Self.areReadReceiptsEnabled(transaction: transaction) {
+                // AstraSignal Ghost Mode (G2): held instead of sent; replying in the chat sends it (G3).
+                if AstraSettingsStore.isGhostEnabled(.hideReadReceipts, tx: transaction) {
+                    AstraGhost.hold(
+                        AstraGhost.HeldReceipt(threadUniqueId: thread.uniqueId, authorAciString: authorAci.serviceIdString, timestamp: message.timestamp, messageUniqueId: message.uniqueId),
+                        tx: transaction,
+                    )
+                    return
+                }
                 receiptSender.enqueueReadReceipt(for: authorAci, timestamp: message.timestamp, messageUniqueId: message.uniqueId, tx: transaction)
             }
         case .onThisDeviceWhilePendingMessageRequest:
             enqueueLinkedDeviceReadReceipt(forMessage: message, transaction: transaction)
-            if Self.areReadReceiptsEnabled(transaction: transaction) {
+            // AstraSignal Ghost Mode (G2): not recorded, so accepting the request does not send it either.
+            if Self.areReadReceiptsEnabled(transaction: transaction), !AstraSettingsStore.isGhostEnabled(.hideReadReceipts, tx: transaction) {
                 pendingReceiptRecorder.recordPendingReadReceipt(for: message, thread: thread, transaction: transaction)
             }
         }
@@ -174,14 +183,34 @@ public class OWSReceiptManager: NSObject {
                 Logger.warn("Dropping receipt for message without an Aci.")
                 return
             }
-            if Self.areReadReceiptsEnabled(transaction: transaction) {
+            // AstraSignal Ghost Mode (G8): voice messages played and view-once media opened are not reported.
+            if Self.areReadReceiptsEnabled(transaction: transaction), !AstraSettingsStore.isGhostEnabled(.hideViewedReceipts, tx: transaction) {
                 receiptSender.enqueueViewedReceipt(for: authorAci, timestamp: message.timestamp, messageUniqueId: message.uniqueId, tx: transaction)
             }
         case .onThisDeviceWhilePendingMessageRequest:
             enqueueLinkedDeviceViewedReceipt(forIncomingMessage: message, transaction: transaction)
-            if Self.areReadReceiptsEnabled(transaction: transaction) {
+            if Self.areReadReceiptsEnabled(transaction: transaction), !AstraSettingsStore.isGhostEnabled(.hideViewedReceipts, tx: transaction) {
                 pendingReceiptRecorder.recordPendingViewedReceipt(for: message, thread: thread, transaction: transaction)
             }
+        }
+    }
+
+    /// AstraSignal Ghost Mode (G3): the user sent a message in this chat; with "read after reply" on, the read
+    /// receipts held for it are sent now. Signal's own read-receipt setting still applies.
+    public func astraReleaseHeldReadReceipts(threadUniqueId: String, tx: DBWriteTransaction) {
+        guard AstraSettingsStore.isGhostEnabled(.readAfterReply, tx: tx), Self.areReadReceiptsEnabled(transaction: tx) else {
+            return
+        }
+        let held = AstraGhost.takeHeldReceipts(threadUniqueId: threadUniqueId, tx: tx)
+        for receipt in held {
+            guard let authorAci = receipt.authorAci else {
+                continue
+            }
+            receiptSender.enqueueReadReceipt(for: authorAci, timestamp: receipt.timestamp, messageUniqueId: receipt.messageUniqueId, tx: tx)
+        }
+        if !held.isEmpty {
+            Logger.info("Released \(held.count) held read receipt(s) after a reply")
+            tx.addSyncCompletion { self.scheduleProcessing() }
         }
     }
 
@@ -224,7 +253,8 @@ public class OWSReceiptManager: NSObject {
             enqueueLinkedDeviceViewedReceipt(forStoryMessage: storyMessage, transaction: transaction)
             transaction.addSyncCompletion { self.scheduleProcessing() }
 
-            if StoryManager.areViewReceiptsEnabled {
+            // AstraSignal Ghost Mode (G6): the story's author is not told it was viewed.
+            if StoryManager.areViewReceiptsEnabled, !AstraSettingsStore.isGhostEnabled(.hideStoryViews, tx: transaction) {
                 enqueueSenderViewedReceipt(forStoryMessage: storyMessage, transaction: transaction)
             }
         }

@@ -73,6 +73,12 @@ extension ConversationViewController {
             AudioServicesPlaySystemSound(soundId)
         }
         SSKEnvironment.shared.typingIndicatorsRef.didSendOutgoingMessage(inThread: thread)
+
+        // AstraSignal Ghost Mode (G3): a reply sends the read receipts held for this chat.
+        let threadUniqueId = thread.uniqueId
+        SSKEnvironment.shared.databaseStorageRef.asyncWrite { tx in
+            SSKEnvironment.shared.receiptManagerRef.astraReleaseHeldReadReceipts(threadUniqueId: threadUniqueId, tx: tx)
+        }
     }
 
     private func tryToSendTextMessage(_ messageBody: MessageBody, updateKeyboardState: Bool) {

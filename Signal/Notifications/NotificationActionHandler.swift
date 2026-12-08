@@ -179,6 +179,8 @@ public class NotificationActionHandler {
                     quotedReplyDraft: draftModelForSending,
                 )
                 let preparedMessage = try unpreparedMessage.prepare(tx: transaction)
+                // AstraSignal Ghost Mode (G3): a reply sends the read receipts held for this chat.
+                SSKEnvironment.shared.receiptManagerRef.astraReleaseHeldReadReceipts(threadUniqueId: thread.uniqueId, tx: transaction)
                 return ThreadUtil.enqueueMessagePromise(message: preparedMessage, transaction: transaction)
             }.awaitableWithUncooperativeCancellationHandling()
         } catch {

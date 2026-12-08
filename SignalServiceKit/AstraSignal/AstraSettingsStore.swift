@@ -62,4 +62,44 @@ public enum AstraSettingsStore {
     public static func setDoubleTapAction(_ action: AstraDoubleTapAction, tx: DBWriteTransaction) {
         store.writeValue(action.rawValue, forKey: doubleTapActionKey, tx: tx)
     }
+
+    // MARK: - Ghost Mode (G2, G3, G6, G7, G8)
+
+    /// Ghost Mode's switches. They only stop what this device sends; Signal's own switches stay on to see others'.
+    public enum Ghost: String, CaseIterable {
+        /// G2: read receipts are held instead of sent.
+        case hideReadReceipts = "G2.ghostHideReadReceipts"
+        /// G3: replying in a chat sends the read receipts held for it (AstraGram's markReadAfterSend).
+        case readAfterReply = "G3.ghostReadAfterReply"
+        /// G8: voice messages played and view-once media opened are not reported.
+        case hideViewedReceipts = "G8.ghostHideViewedReceipts"
+        /// G6: story views are not reported.
+        case hideStoryViews = "G6.ghostHideStoryViews"
+        /// G7: typing indicators are not sent.
+        case hideTyping = "G7.ghostHideTyping"
+
+        /// Only "read after reply" is on by default, as in AstraGram; it does nothing until read receipts are hidden.
+        var defaultValue: Bool { self == .readAfterReply }
+    }
+
+    public static func isGhostEnabled(_ setting: Ghost, tx: DBReadTransaction) -> Bool {
+        store.fetchValue(Bool.self, forKey: setting.rawValue, tx: tx) ?? setting.defaultValue
+    }
+
+    public static func setGhostEnabled(_ setting: Ghost, _ isEnabled: Bool, tx: DBWriteTransaction) {
+        store.writeValue(isEnabled, forKey: setting.rawValue, tx: tx)
+    }
+
+    // MARK: - D1/D2: deleted messages
+
+    private static let keepDeletedMessagesKey = "D1.keepDeletedMessages"
+
+    /// Off by default: it keeps what someone else chose to delete, so it is the user's explicit choice.
+    public static func isKeepDeletedMessagesEnabled(tx: DBReadTransaction) -> Bool {
+        store.fetchValue(Bool.self, forKey: keepDeletedMessagesKey, tx: tx) ?? false
+    }
+
+    public static func setKeepDeletedMessagesEnabled(_ isEnabled: Bool, tx: DBWriteTransaction) {
+        store.writeValue(isEnabled, forKey: keepDeletedMessagesKey, tx: tx)
+    }
 }

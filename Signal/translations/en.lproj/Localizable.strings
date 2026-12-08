@@ -361,6 +361,60 @@
 /* Variable aspect ratio, eg 3:4. %1$@ and %2$@ are numbers. */
 "ASPECT_RATIO_X_BY_Y" = "%1$@:%2$@";
 
+/* AstraSignal: footer explaining 'keep deleted messages'. */
+"ASTRA_DELETED_FOOTER" = "When someone deletes a message for everyone, it stays in the chat marked as deleted and is saved to the log on this device. Your own deletions work as usual.";
+
+/* AstraSignal: footer of a message someone else deleted, kept by the user's choice. Embeds {{ the time label }}. */
+"ASTRA_DELETED_FOOTER_FORMAT" = "Deleted · %@";
+
+/* AstraSignal: switch that keeps messages other people delete for everyone. */
+"ASTRA_DELETED_KEEP" = "Keep Deleted Messages";
+
+/* AstraSignal: button that empties the deleted-messages log. */
+"ASTRA_DELETED_LOG_CLEAR" = "Clear";
+
+/* AstraSignal: deleted by a group admin. Embeds {{ admin name }} and {{ time }}. */
+"ASTRA_DELETED_LOG_DELETED_BY_ADMIN_FORMAT" = "Deleted by admin %1$@ %2$@";
+
+/* AstraSignal: when the message was deleted. Embeds {{ time }}. */
+"ASTRA_DELETED_LOG_DELETED_FORMAT" = "Deleted %@";
+
+/* AstraSignal: shown when the deleted-messages log is empty. */
+"ASTRA_DELETED_LOG_EMPTY" = "No deleted messages were kept. Messages people delete for everyone are kept here when \"Keep Deleted Messages\" is on.";
+
+/* AstraSignal: the deleted message had attachments. */
+"ASTRA_DELETED_LOG_HAS_ATTACHMENTS" = "With attachments";
+
+/* AstraSignal: the deleted message had no text. */
+"ASTRA_DELETED_LOG_NO_TEXT" = "(no text)";
+
+/* AstraSignal: title of the log of messages other people deleted. */
+"ASTRA_DELETED_LOG_TITLE" = "Deleted Messages Log";
+
+/* AstraSignal: header of the deleted messages section in the privacy settings. */
+"ASTRA_DELETED_TITLE" = "Deleted Messages";
+
+/* AstraSignal: footer explaining Ghost Mode. */
+"ASTRA_GHOST_FOOTER" = "Hides what this device does while you still see what others do. Keep Read Receipts, Typing Indicators and story View Receipts on to see theirs. Your linked devices are not affected.";
+
+/* AstraSignal Ghost Mode switch: send read receipts for a chat when replying in it. */
+"ASTRA_GHOST_READ_AFTER_REPLY" = "Mark as Read When I Reply";
+
+/* AstraSignal Ghost Mode switch: do not send read receipts. */
+"ASTRA_GHOST_READ_RECEIPTS" = "Don't Send Read Receipts";
+
+/* AstraSignal Ghost Mode switch: do not report story views. */
+"ASTRA_GHOST_STORY_VIEWS" = "Don't Report Story Views";
+
+/* AstraSignal: header of the Ghost Mode section in the privacy settings. */
+"ASTRA_GHOST_TITLE" = "Ghost Mode";
+
+/* AstraSignal Ghost Mode switch: do not send typing indicators. */
+"ASTRA_GHOST_TYPING" = "Don't Send Typing Indicators";
+
+/* AstraSignal Ghost Mode switch: do not report played voice messages and opened view-once media. */
+"ASTRA_GHOST_VIEWED" = "Don't Report Played Voice Messages and Opened View-Once Media";
+
 /* AstraSignal double tap choice: copy the message's text. */
 "ASTRA_DOUBLE_TAP_COPY" = "Copy Text";
 
