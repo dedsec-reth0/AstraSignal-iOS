@@ -327,7 +327,8 @@ class LongTextViewController: OWSViewController {
                     owsFailDebug("Should not have referenced user in long message body.")
                     return
                 case .dataItem(let dataItem):
-                    UIApplication.shared.open(dataItem.url, options: [:], completionHandler: nil)
+                    // AstraSignal P8: only http(s) links change; other data items open as before.
+                    UIApplication.shared.open(AstraLinkTrackers.urlForOpening(dataItem.url), options: [:], completionHandler: nil)
                     return
                 case .mention(let mentionItem):
                     ImpactHapticFeedback.impactOccurred(style: .light)

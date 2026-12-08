@@ -1197,7 +1197,8 @@ extension MessageDetailViewController: CVComponentDelegate {
     func didTapQuotedReply(_ quotedReply: QuotedReplyModel) {}
 
     func didTapLinkPreview(url: URL) {
-        UIApplication.shared.open(url, options: [:])
+        // AstraSignal P8: external links open without tracking parameters.
+        UIApplication.shared.open(AstraLinkTrackers.urlForOpening(url), options: [:])
     }
 
     func didTapContactShare(_ contactShare: ContactShareViewModel) {

@@ -361,6 +361,15 @@
 /* Variable aspect ratio, eg 3:4. %1$@ and %2$@ are numbers. */
 "ASPECT_RATIO_X_BY_Y" = "%1$@:%2$@";
 
+/* Header for AstraSignal's own section in the privacy settings. */
+"ASTRA_SETTINGS_SECTION_TITLE" = "AstraSignal";
+
+/* Label for the AstraSignal setting that removes tracking parameters from links that are opened. */
+"ASTRA_SETTINGS_STRIP_LINK_TRACKERS" = "Убирать трекеры из ссылок";
+
+/* Footer explaining the AstraSignal 'remove trackers from links' setting. */
+"ASTRA_SETTINGS_STRIP_LINK_TRACKERS_FOOTER" = "Из ссылок, которые вы открываете из сообщений, удаляются параметры, нужные только для отслеживания переходов (например, utm_source и fbclid). Сами сообщения не меняются.";
+
 /* Error that outgoing attachments could not be exported. */
 "ATTACHMENT_APPROVAL_FAILED_TO_EXPORT" = "Не удалось экспортировать вложение.";
 

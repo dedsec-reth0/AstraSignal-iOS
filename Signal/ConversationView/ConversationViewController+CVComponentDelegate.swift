@@ -663,7 +663,8 @@ extension ConversationViewController: CVComponentDelegate {
             return
         }
 
-        UIApplication.shared.open(url, options: [:], completionHandler: nil)
+        // AstraSignal P8: external links open without tracking parameters.
+        UIApplication.shared.open(AstraLinkTrackers.urlForOpening(url), options: [:], completionHandler: nil)
     }
 
     func didTapContactShare(_ contactShare: ContactShareViewModel) {

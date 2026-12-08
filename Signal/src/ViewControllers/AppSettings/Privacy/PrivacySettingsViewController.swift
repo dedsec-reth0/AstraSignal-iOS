@@ -106,6 +106,35 @@ class PrivacySettingsViewController: OWSTableViewController2 {
         ))
         contents.add(messagingSection)
 
+        // AstraSignal: settings of features ported from AstraGram (IDs in docs/ASTRASIGNAL_FEATURE_CHECKLIST.md).
+        let astraSection = OWSTableSection()
+        astraSection.headerTitle = OWSLocalizedString(
+            "ASTRA_SETTINGS_SECTION_TITLE",
+            comment: "Header for AstraSignal's own section in the privacy settings.",
+        )
+        astraSection.footerTitle = OWSLocalizedString(
+            "ASTRA_SETTINGS_STRIP_LINK_TRACKERS_FOOTER",
+            comment: "Footer explaining the AstraSignal 'remove trackers from links' setting.",
+        )
+        astraSection.add(.switch(
+            withText: OWSLocalizedString(
+                "ASTRA_SETTINGS_STRIP_LINK_TRACKERS",
+                comment: "Label for the AstraSignal setting that removes tracking parameters from links that are opened.",
+            ),
+            isOn: {
+                SSKEnvironment.shared.databaseStorageRef.read { tx in
+                    AstraSettingsStore.isStripLinkTrackersEnabled(tx: tx)
+                }
+            },
+            actionBlock: { uiSwitch in
+                let isOn = uiSwitch.isOn
+                SSKEnvironment.shared.databaseStorageRef.write { tx in
+                    AstraSettingsStore.setStripLinkTrackersEnabled(isOn, tx: tx)
+                }
+            },
+        ))
+        contents.add(astraSection)
+
         let disappearingMessagesSection = OWSTableSection()
         disappearingMessagesSection.footerTitle = OWSLocalizedString(
             "SETTINGS_DISAPPEARING_MESSAGES_FOOTER",
