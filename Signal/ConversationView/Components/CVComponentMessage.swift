@@ -2020,7 +2020,8 @@ class CVComponentMessage: CVComponentBase, CVRootComponent {
         }
 
         let viewModel = CVItemViewModelImpl(renderItem: renderItem)
-        return viewModel.canEditMessage
+        // AstraSignal O6: the user's double-tap action (Signal's: edit an editable message).
+        return componentDelegate.astraResolveDoubleTap(viewModel) != nil
     }
 
     override func handleDoubleTap(sender: UIGestureRecognizer, componentDelegate: any CVComponentDelegate, renderItem: CVRenderItem) -> Bool {

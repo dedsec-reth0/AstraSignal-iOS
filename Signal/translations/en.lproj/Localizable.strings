@@ -361,6 +361,27 @@
 /* Variable aspect ratio, eg 3:4. %1$@ and %2$@ are numbers. */
 "ASPECT_RATIO_X_BY_Y" = "%1$@:%2$@";
 
+/* AstraSignal double tap choice: copy the message's text. */
+"ASTRA_DOUBLE_TAP_COPY" = "Copy Text";
+
+/* AstraSignal double tap choice: edit your own message, reply to others. */
+"ASTRA_DOUBLE_TAP_EDIT_OR_REPLY" = "Edit Mine, Reply to Others";
+
+/* AstraSignal double tap choice: forward the message. */
+"ASTRA_DOUBLE_TAP_FORWARD" = "Forward";
+
+/* AstraSignal double tap choice: a double tap does nothing. */
+"ASTRA_DOUBLE_TAP_NONE" = "Nothing";
+
+/* AstraSignal double tap choice: reply to the message. */
+"ASTRA_DOUBLE_TAP_REPLY" = "Reply";
+
+/* AstraSignal double tap choice: Signal's behaviour, edit your own message. */
+"ASTRA_DOUBLE_TAP_SIGNAL_DEFAULT" = "Edit My Message (Signal)";
+
+/* Label for the AstraSignal setting that chooses what a double tap on a message does. */
+"ASTRA_SETTINGS_DOUBLE_TAP" = "Double Tap on a Message";
+
 /* Label for the AstraSignal setting that removes what the app copies from the clipboard after a minute. */
 "ASTRA_SETTINGS_CLIPBOARD_EXPIRE" = "Clear Copied Items After a Minute";
 

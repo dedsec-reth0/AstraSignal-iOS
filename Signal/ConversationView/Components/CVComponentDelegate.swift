@@ -41,6 +41,9 @@ protocol CVComponentDelegate: AnyObject, AudioMessageViewDelegate, CVPollVoteDel
 
     func didDoubleTapTextViewItem(_ itemViewModel: CVItemViewModelImpl)
 
+    /// AstraSignal O6: what a double tap on this message would do; nil when it is not handled.
+    func astraResolveDoubleTap(_ itemViewModel: CVItemViewModelImpl) -> AstraDoubleTapAction.Resolved?
+
     // MARK: - Long Press
 
     func didLongPressTextViewItem(
@@ -422,5 +425,15 @@ struct CVMessageAction: Equatable {
                 delegate.didTapStickerPack(stickerPackInfo)
             }
         }
+    }
+}
+
+// MARK: - AstraSignal O6
+
+extension CVComponentDelegate {
+    /// Signal's own behaviour (double tap edits an editable message). Screens other than the conversation keep it;
+    /// the conversation view applies the user's choice.
+    func astraResolveDoubleTap(_ itemViewModel: CVItemViewModelImpl) -> AstraDoubleTapAction.Resolved? {
+        return itemViewModel.canEditMessage ? .edit : nil
     }
 }

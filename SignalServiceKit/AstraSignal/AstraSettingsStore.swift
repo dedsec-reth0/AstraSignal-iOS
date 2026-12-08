@@ -49,4 +49,17 @@ public enum AstraSettingsStore {
     public static func setClipboardLocalOnlyEnabled(_ isEnabled: Bool, tx: DBWriteTransaction) {
         store.writeValue(isEnabled, forKey: clipboardLocalOnlyKey, tx: tx)
     }
+
+    // MARK: - O6: double tap action
+
+    private static let doubleTapActionKey = "O6.doubleTapAction"
+
+    /// Signal's own behaviour by default; an unknown stored value also falls back to it.
+    public static func doubleTapAction(tx: DBReadTransaction) -> AstraDoubleTapAction {
+        store.fetchValue(String.self, forKey: doubleTapActionKey, tx: tx).flatMap(AstraDoubleTapAction.init(rawValue:)) ?? .signalDefault
+    }
+
+    public static func setDoubleTapAction(_ action: AstraDoubleTapAction, tx: DBWriteTransaction) {
+        store.writeValue(action.rawValue, forKey: doubleTapActionKey, tx: tx)
+    }
 }

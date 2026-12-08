@@ -136,6 +136,26 @@ class ChatsSettingsViewController: OWSTableViewController2 {
         )
         contents.add(keepMutedChatsArchived)
 
+        // AstraSignal: settings of features ported from AstraGram (IDs in docs/ASTRASIGNAL_FEATURE_CHECKLIST.md).
+        let astraSection = OWSTableSection()
+        astraSection.headerTitle = OWSLocalizedString(
+            "ASTRA_SETTINGS_SECTION_TITLE",
+            comment: "Header for AstraSignal's own section in the privacy settings.",
+        )
+        astraSection.add(.disclosureItem(
+            withText: OWSLocalizedString(
+                "ASTRA_SETTINGS_DOUBLE_TAP",
+                comment: "Label for the AstraSignal setting that chooses what a double tap on a message does.",
+            ),
+            accessoryText: Self.astraDoubleTapTitle(
+                SSKEnvironment.shared.databaseStorageRef.read { AstraSettingsStore.doubleTapAction(tx: $0) },
+            ),
+            actionBlock: { [weak self] in
+                self?.showAstraDoubleTapPicker()
+            },
+        ))
+        contents.add(astraSection)
+
         if BuildFlags.Backups.takeoutExport {
             let exportChatsSection = OWSTableSection()
             exportChatsSection.footerTitle = OWSLocalizedString(
@@ -167,6 +187,45 @@ class ChatsSettingsViewController: OWSTableViewController2 {
         contents.add(clearHistorySection)
 
         self.contents = contents
+    }
+
+    // MARK: - AstraSignal O6
+
+    private func showAstraDoubleTapPicker() {
+        let actionSheet = ActionSheetController(title: OWSLocalizedString(
+            "ASTRA_SETTINGS_DOUBLE_TAP",
+            comment: "Label for the AstraSignal setting that chooses what a double tap on a message does.",
+        ))
+        for action in AstraDoubleTapAction.allCases {
+            actionSheet.addAction(.init(
+                title: Self.astraDoubleTapTitle(action),
+                handler: { [weak self] _ in
+                    SSKEnvironment.shared.databaseStorageRef.write { tx in
+                        AstraSettingsStore.setDoubleTapAction(action, tx: tx)
+                    }
+                    self?.updateTableContents()
+                },
+            ))
+        }
+        actionSheet.addAction(OWSActionSheets.cancelAction)
+        presentActionSheet(actionSheet)
+    }
+
+    private static func astraDoubleTapTitle(_ action: AstraDoubleTapAction) -> String {
+        switch action {
+        case .signalDefault:
+            return OWSLocalizedString("ASTRA_DOUBLE_TAP_SIGNAL_DEFAULT", comment: "AstraSignal double tap choice: Signal's behaviour, edit your own message.")
+        case .reply:
+            return OWSLocalizedString("ASTRA_DOUBLE_TAP_REPLY", comment: "AstraSignal double tap choice: reply to the message.")
+        case .copy:
+            return OWSLocalizedString("ASTRA_DOUBLE_TAP_COPY", comment: "AstraSignal double tap choice: copy the message's text.")
+        case .forward:
+            return OWSLocalizedString("ASTRA_DOUBLE_TAP_FORWARD", comment: "AstraSignal double tap choice: forward the message.")
+        case .editOrReply:
+            return OWSLocalizedString("ASTRA_DOUBLE_TAP_EDIT_OR_REPLY", comment: "AstraSignal double tap choice: edit your own message, reply to others.")
+        case .none:
+            return OWSLocalizedString("ASTRA_DOUBLE_TAP_NONE", comment: "AstraSignal double tap choice: a double tap does nothing.")
+        }
     }
 
     private func didToggleLinkPreviewsEnabled(_ sender: UISwitch) {

@@ -44,11 +44,41 @@ extension ConversationViewController: CVComponentDelegate {
     func didDoubleTapTextViewItem(_ viewModel: CVItemViewModelImpl) {
         AssertIsOnMainThread()
 
-        let controller = DoubleTapToEditOnboardingController(presentationContext: self) {
-            self.messageActionsEditItem(viewModel)
+        // AstraSignal O6: the action the user chose; each is the same as the long-press menu's.
+        switch astraResolveDoubleTap(viewModel) {
+        case .edit:
+            let controller = DoubleTapToEditOnboardingController(presentationContext: self) {
+                self.messageActionsEditItem(viewModel)
+            }
+            controller.beginEditing(animated: true)
+        case .reply:
+            messageActionsReplyToItem(viewModel)
+        case .copy:
+            viewModel.copyTextAction()
+        case .forward:
+            messageActionsForwardItem(viewModel)
+        case nil:
+            break
         }
+    }
 
-        controller.beginEditing(animated: true)
+    /// AstraSignal O6: an action is taken only when the message's long-press menu offers it
+    /// (see `MessageActionBuilder.textActions`).
+    func astraResolveDoubleTap(_ viewModel: CVItemViewModelImpl) -> AstraDoubleTapAction.Resolved? {
+        let action = SSKEnvironment.shared.databaseStorageRef.read { tx in
+            AstraSettingsStore.doubleTapAction(tx: tx)
+        }
+        let shouldAllowMessageSendActions = shouldAllowMessageSendActionsForItem(viewModel)
+        // The default keeps Signal's exact rule (editable message); the other choices follow the menu's.
+        let canEdit = action == .signalDefault
+            ? viewModel.canEditMessage
+            : viewModel.canEditMessage && shouldAllowMessageSendActions
+        return action.resolve(
+            canEdit: canEdit,
+            canReply: shouldAllowMessageSendActions,
+            canCopy: viewModel.canCopyOrShareOrSpeakText,
+            canForward: viewModel.canForwardMessage,
+        )
     }
 
     // MARK: - Long Press
