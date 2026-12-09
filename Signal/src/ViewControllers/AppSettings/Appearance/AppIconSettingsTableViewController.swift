@@ -16,6 +16,7 @@ final class AppIconSettingsTableViewController: OWSViewController, UITextViewDel
 
     private static let appIcons: [AppIcon] = [
         .default,
+    ] + AppIcon.astraIcons + [ // AstraSignal: our icons right after the default one (also AstraSignal's).
         .white,
         .color,
         .night,

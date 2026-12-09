@@ -1,63 +1,49 @@
 {
-  "color-space-for-untagged-svg-colors" : "display-p3",
-  "fill-specializations" : [
+  "color-space-for-untagged-svg-colors": "display-p3",
+  "fill": {
+    "linear-gradient": [
+      "srgb:0.00000,0.00000,0.00000,1.00000",
+      "srgb:0.07843,0.07843,0.07843,1.00000"
+    ]
+  },
+  "groups": [
     {
-      "value" : {
-        "linear-gradient" : [
-          "display-p3:0.23137,0.27059,0.99216,1.00000",
-          "srgb:0.12157,0.16471,0.99216,1.00000"
-        ]
-      }
-    },
-    {
-      "appearance" : "dark",
-      "value" : "system-dark"
-    }
-  ],
-  "groups" : [
-    {
-      "blur-material" : null,
-      "hidden" : false,
-      "layers" : [
+      "layers": [
         {
-          "fill-specializations" : [
+          "fill-specializations": [
             {
-              "appearance" : "dark",
-              "value" : {
-                "linear-gradient" : [
-                  "display-p3:0.19216,0.49020,1.00000,1.00000",
-                  "srgb:0.15686,0.34118,1.00000,1.00000"
-                ]
+              "value": {
+                "solid": "srgb:1.00000,1.00000,1.00000,1.00000"
               }
             },
             {
-              "appearance" : "tinted",
-              "value" : {
-                "linear-gradient" : [
+              "appearance": "tinted",
+              "value": {
+                "linear-gradient": [
                   "gray:1.00000,1.00000",
-                  "gray:0.69955,1.00000"
+                  "gray:0.70000,1.00000"
                 ]
               }
             }
           ],
-          "hidden" : false,
-          "image-name" : "logo.svg",
-          "name" : "logo"
+          "image-name": "glyph.svg",
+          "name": "glyph"
         }
       ],
-      "lighting" : "individual",
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 0.5
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.4
       },
-      "specular" : true,
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.4
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
       }
     }
   ],
-  "supported-platforms" : {
-    "squares" : "shared"
+  "supported-platforms": {
+    "squares": [
+      "iOS"
+    ]
   }
 }

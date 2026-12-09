@@ -202,6 +202,13 @@ final class AstraSettingsViewController: OWSTableViewController2 {
                 self?.updateTableContents()
             },
         ))
+        // AstraSignal icons: the app icon picker lists AstraSignal's own icons right after the default one.
+        section.add(.disclosureItem(
+            withText: OWSLocalizedString("SETTINGS_APP_ICON_TITLE", comment: "The title for the app icon selection settings page."),
+            actionBlock: { [weak self] in
+                self?.navigationController?.pushViewController(AppIconSettingsTableViewController(), animated: true)
+            },
+        ))
         return section
     }
 }

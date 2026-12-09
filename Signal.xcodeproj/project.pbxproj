@@ -2227,7 +2227,7 @@
 		4C10B17B23176CEB0099396B /* Testable Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-color AppIcon-bubbles AppIcon-white AppIcon-dark AppIcon-dark-variant AppIcon-chat AppIcon-yellow AppIcon-news AppIcon-notes AppIcon-weather AppIcon-wave";
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-color AppIcon-bubbles AppIcon-white AppIcon-dark AppIcon-dark-variant AppIcon-chat AppIcon-yellow AppIcon-news AppIcon-notes AppIcon-weather AppIcon-wave AstraIcon-star4-light AstraIcon-star4-midnight AstraIcon-star8-mono AstraIcon-star8-light AstraIcon-star8-gold AstraIcon-sparkle-mono AstraIcon-sparkle-light AstraIcon-sparkle-rose AstraIcon-bubble-mono AstraIcon-bubble-light AstraIcon-bubble-ocean AstraIcon-orbit-mono AstraIcon-orbit-light AstraIcon-orbit-aurora AstraIcon-crescent-mono AstraIcon-crescent-light AstraIcon-crescent-ember AstraIcon-ghost-mono AstraIcon-ghost-light AstraIcon-ghost-lavender AstraIcon-constellation-mono AstraIcon-constellation-light AstraIcon-constellation-forest";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
@@ -2478,7 +2478,7 @@
 		88238EA824EAD2FD00F28079 /* Profiling */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-color AppIcon-bubbles AppIcon-white AppIcon-dark AppIcon-dark-variant AppIcon-chat AppIcon-yellow AppIcon-news AppIcon-notes AppIcon-weather AppIcon-wave";
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-color AppIcon-bubbles AppIcon-white AppIcon-dark AppIcon-dark-variant AppIcon-chat AppIcon-yellow AppIcon-news AppIcon-notes AppIcon-weather AppIcon-wave AstraIcon-star4-light AstraIcon-star4-midnight AstraIcon-star8-mono AstraIcon-star8-light AstraIcon-star8-gold AstraIcon-sparkle-mono AstraIcon-sparkle-light AstraIcon-sparkle-rose AstraIcon-bubble-mono AstraIcon-bubble-light AstraIcon-bubble-ocean AstraIcon-orbit-mono AstraIcon-orbit-light AstraIcon-orbit-aurora AstraIcon-crescent-mono AstraIcon-crescent-light AstraIcon-crescent-ember AstraIcon-ghost-mono AstraIcon-ghost-light AstraIcon-ghost-lavender AstraIcon-constellation-mono AstraIcon-constellation-light AstraIcon-constellation-forest";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
@@ -2836,7 +2836,7 @@
 		D221A0BD169C9E5F00537ABF /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-color AppIcon-bubbles AppIcon-white AppIcon-dark AppIcon-dark-variant AppIcon-chat AppIcon-yellow AppIcon-news AppIcon-notes AppIcon-weather AppIcon-wave";
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-color AppIcon-bubbles AppIcon-white AppIcon-dark AppIcon-dark-variant AppIcon-chat AppIcon-yellow AppIcon-news AppIcon-notes AppIcon-weather AppIcon-wave AstraIcon-star4-light AstraIcon-star4-midnight AstraIcon-star8-mono AstraIcon-star8-light AstraIcon-star8-gold AstraIcon-sparkle-mono AstraIcon-sparkle-light AstraIcon-sparkle-rose AstraIcon-bubble-mono AstraIcon-bubble-light AstraIcon-bubble-ocean AstraIcon-orbit-mono AstraIcon-orbit-light AstraIcon-orbit-aurora AstraIcon-crescent-mono AstraIcon-crescent-light AstraIcon-crescent-ember AstraIcon-ghost-mono AstraIcon-ghost-light AstraIcon-ghost-lavender AstraIcon-constellation-mono AstraIcon-constellation-light AstraIcon-constellation-forest";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
@@ -2877,7 +2877,7 @@
 		D221A0BE169C9E5F00537ABF /* App Store Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-color AppIcon-bubbles AppIcon-white AppIcon-dark AppIcon-dark-variant AppIcon-chat AppIcon-yellow AppIcon-news AppIcon-notes AppIcon-weather AppIcon-wave";
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-color AppIcon-bubbles AppIcon-white AppIcon-dark AppIcon-dark-variant AppIcon-chat AppIcon-yellow AppIcon-news AppIcon-notes AppIcon-weather AppIcon-wave AstraIcon-star4-light AstraIcon-star4-midnight AstraIcon-star8-mono AstraIcon-star8-light AstraIcon-star8-gold AstraIcon-sparkle-mono AstraIcon-sparkle-light AstraIcon-sparkle-rose AstraIcon-bubble-mono AstraIcon-bubble-light AstraIcon-bubble-ocean AstraIcon-orbit-mono AstraIcon-orbit-light AstraIcon-orbit-aurora AstraIcon-crescent-mono AstraIcon-crescent-light AstraIcon-crescent-ember AstraIcon-ghost-mono AstraIcon-ghost-light AstraIcon-ghost-lavender AstraIcon-constellation-mono AstraIcon-constellation-light AstraIcon-constellation-forest";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;

@@ -74,7 +74,16 @@ public class PushRegistrationManager: NSObject, PKPushRegistryDelegate {
         }
 #endif
 
-        let vanillaPushToken = try await registerForVanillaPushToken(forceRotation: forceRotation, timeOutEventually: timeOutEventually)
+        let vanillaPushToken: String
+        do {
+            vanillaPushToken = try await registerForVanillaPushToken(forceRotation: forceRotation, timeOutEventually: timeOutEventually)
+        } catch let error as NSError where Self.astraIsMissingPushEntitlement(error) {
+            // AstraSignal: a build signed without the aps-environment entitlement (sideloaded, e.g. in
+            // LiveContainer or with a free Apple ID) can never get an APNs token. Report it as "push not
+            // supported" so registration and linking use Signal's own no-push path (the app fetches
+            // messages itself) instead of failing with "Something went wrong".
+            throw PushRegistrationError.pushNotSupported(description: "App is signed without the aps-environment entitlement")
+        }
 
         // We need the voip registry to handle voip pushes relayed from the NSE.
         createVoipRegistryIfNecessary()
@@ -251,6 +260,12 @@ public class PushRegistrationManager: NSObject, PKPushRegistryDelegate {
         } else {
             return try await _registerForVanillaPushToken(promise)
         }
+    }
+
+    /// AstraSignal: the error UIKit reports from registerForRemoteNotifications when the app has no
+    /// aps-environment entitlement (NSCocoaErrorDomain 3000, "no valid aps-environment entitlement").
+    static func astraIsMissingPushEntitlement(_ error: NSError) -> Bool {
+        return error.domain == NSCocoaErrorDomain && error.code == 3000
     }
 
     @MainActor
