@@ -128,7 +128,23 @@ public class RegistrationSplashViewController: OWSViewController, OWSNavigationC
         )
         restoreOrTransferButton.enableMultilineLabel()
 
-        let largeButtonsContainer = UIStackView.verticalButtonStack(buttons: [continueButton, restoreOrTransferButton])
+        var largeButtons = [continueButton, restoreOrTransferButton]
+        // AstraSignal: an iPhone can also join an existing account as a linked device (like an iPad or Signal
+        // Desktop), so the official Signal app on another phone stays registered. Signal only offers this on iPad.
+        if RegistrationUtils.isPrimaryByDefault {
+            let linkDeviceButton = UIButton(
+                configuration: .mediumBorderless(title: OWSLocalizedString(
+                    "ONBOARDING_MODE_SWITCH_BUTTON_REGISTERING",
+                    comment: "Label for the button to switch to linking this device to an existing account.",
+                )),
+                primaryAction: UIAction { [weak self] _ in
+                    self?.didTapModeSwitch()
+                },
+            )
+            linkDeviceButton.accessibilityIdentifier = "astra_link_this_device"
+            largeButtons.append(linkDeviceButton)
+        }
+        let largeButtonsContainer = UIStackView.verticalButtonStack(buttons: largeButtons)
 
         // Main content view.
         let stackView = addStaticContentStackView(arrangedSubviews: [
