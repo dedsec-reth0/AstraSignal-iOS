@@ -190,6 +190,17 @@ class AppSettingsViewController: OWSTableViewController2 {
         }))
         contents.add(section1)
 
+        // AstraSignal: all features ported from AstraGram, in one screen.
+        let astraSection = OWSTableSection()
+        astraSection.add(.disclosureItem(
+            icon: .settingsAdvanced,
+            withText: OWSLocalizedString("ASTRA_SETTINGS_SECTION_TITLE", comment: "Header for AstraSignal's own section in the privacy settings."),
+            actionBlock: { [weak self] in
+                self?.navigationController?.pushViewController(AstraSettingsViewController(), animated: true)
+            },
+        ))
+        contents.add(astraSection)
+
         let section2 = OWSTableSection()
         section2.add(.disclosureItem(
             icon: .settingsAppearance,
