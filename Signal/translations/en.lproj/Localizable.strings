@@ -454,6 +454,9 @@
 /* Header for AstraSignal's own section in the privacy settings. */
 "ASTRA_SETTINGS_SECTION_TITLE" = "AstraSignal";
 
+/* AstraSignal: button on the linking QR code screen that shares the code to a computer, for when the official Signal app is on this same phone. */
+"ASTRA_LINK_SHOW_ON_COMPUTER" = "Signal is on this phone? Show code on a computer";
+
 /* Label for the AstraSignal setting that removes tracking parameters from links that are opened. */
 "ASTRA_SETTINGS_STRIP_LINK_TRACKERS" = "Remove Trackers from Links";
 

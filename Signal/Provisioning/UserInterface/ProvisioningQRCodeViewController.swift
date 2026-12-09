@@ -11,6 +11,11 @@ class ProvisioningQRCodeViewController: ProvisioningBaseViewController, Provisio
     private let provisioningQRCodeViewModel: RotatingQRCodeView.Model
     private let provisioningSocketManager: ProvisioningSocketManager
 
+    /// AstraSignal: the linking URL currently shown, and whether "Show code on a computer" waits for a fresh one.
+    private var astraCurrentURL: URL?
+    private var astraShareWhenFresh = false
+    private var astraBackgroundTask: UIBackgroundTaskIdentifier = .invalid
+
     init(
         provisioningController: ProvisioningController,
         provisioningSocketManager: ProvisioningSocketManager,
@@ -39,7 +44,16 @@ class ProvisioningQRCodeViewController: ProvisioningBaseViewController, Provisio
                 self.provisioningSocketManager.stop()
                 self.provisioningController.cancelProvisioning(from: self)
             },
+            onShowOnComputer: { [unowned self] in
+                self.astraShowOnComputer()
+            },
         ))
+
+        // AstraSignal: when the official Signal app is on this same phone, the user leaves AstraSignal to scan the
+        // code on another screen. Ask iOS for the usual short background time so the waiting linking connection
+        // isn't dropped (and the code isn't replaced) while they do.
+        NotificationCenter.default.addObserver(self, selector: #selector(astraDidEnterBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(astraWillEnterForeground), name: UIApplication.willEnterForegroundNotification, object: nil)
 
         addChild(qrCodeViewHostingContainer)
         view.addSubview(qrCodeViewHostingContainer.view)
@@ -71,6 +85,63 @@ class ProvisioningQRCodeViewController: ProvisioningBaseViewController, Provisio
 
     func provisioningSocketManager(_ provisioningSocketManager: ProvisioningSocketManager, didUpdateProvisioningURL url: URL) {
         provisioningQRCodeViewModel.updateURLDisplayMode(.loaded(url))
+        astraCurrentURL = url
+        if astraShareWhenFresh {
+            astraShareWhenFresh = false
+            astraPresentShareSheet(for: url)
+        }
+    }
+
+    // MARK: - AstraSignal: show the code on another screen
+
+    /// Opens a fresh code (Signal's server keeps each one for 90 s) and shares a link to a page that draws it as a
+    /// QR code in the computer's browser. The code travels in the URL fragment, which browsers never send to the server.
+    private func astraShowOnComputer() {
+        astraShareWhenFresh = true
+        provisioningQRCodeViewModel.updateURLDisplayMode(.loading)
+        provisioningSocketManager.reset()
+    }
+
+    private func astraPresentShareSheet(for url: URL) {
+        var allowed = CharacterSet.alphanumerics
+        allowed.insert(charactersIn: "-._~")
+        guard
+            let encoded = url.absoluteString.addingPercentEncoding(withAllowedCharacters: allowed),
+            let pageURL = URL(string: "https://dedsec-reth0.github.io/AstraSignal/link/#t=\(Int(Date().timeIntervalSince1970))&u=\(encoded)")
+        else {
+            owsFailDebug("Can't build the link page URL")
+            return
+        }
+        let activity = UIActivityViewController(activityItems: [pageURL], applicationActivities: nil)
+        activity.popoverPresentationController?.sourceView = view
+        activity.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.maxY - 120, width: 1, height: 1)
+        present(activity, animated: true)
+    }
+
+    @objc
+    private func astraDidEnterBackground() {
+        guard astraBackgroundTask == .invalid else { return }
+        astraBackgroundTask = UIApplication.shared.beginBackgroundTask(withName: "AstraSignal device linking") { [weak self] in
+            self?.astraEndBackgroundTask()
+        }
+    }
+
+    @objc
+    private func astraWillEnterForeground() {
+        astraEndBackgroundTask()
+    }
+
+    private func astraEndBackgroundTask() {
+        guard astraBackgroundTask != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(astraBackgroundTask)
+        astraBackgroundTask = .invalid
+    }
+
+    deinit {
+        NotificationCenter.default.removeObserver(self)
+        if astraBackgroundTask != .invalid {
+            UIApplication.shared.endBackgroundTask(astraBackgroundTask)
+        }
     }
 
     func provisioningSocketManagerDidPauseQRRotation(_ provisioningSocketManager: ProvisioningSocketManager) {
@@ -83,6 +154,8 @@ class ProvisioningQRCodeViewController: ProvisioningBaseViewController, Provisio
 private struct ProvisioningQRCodeView: View {
     @ObservedObject var model: RotatingQRCodeView.Model
     let onCancel: () -> Void
+    /// AstraSignal: share the code to a computer when the official Signal app is on this same phone.
+    let onShowOnComputer: () -> Void
 
     var body: some View {
         GeometryReader { overallGeometry in
@@ -98,7 +171,12 @@ private struct ProvisioningQRCodeView: View {
                     qrCode(dimension: contentWidth)
 
                     Spacer()
-                        .frame(height: 32)
+                        .frame(height: 16)
+
+                    showOnComputerButton
+
+                    Spacer()
+                        .frame(height: 24)
 
                     instructionSteps
 
@@ -182,6 +260,14 @@ private struct ProvisioningQRCodeView: View {
         .font(.subheadline.weight(.semibold))
     }
 
+    private var showOnComputerButton: some View {
+        Button(OWSLocalizedString(
+            "ASTRA_LINK_SHOW_ON_COMPUTER",
+            comment: "AstraSignal: button on the linking QR code screen that shares the code to a computer, for when the official Signal app is on this same phone.",
+        ), action: onShowOnComputer)
+            .font(.headline)
+    }
+
     private var cancelButton: some View {
         Button(CommonStrings.cancelButton, action: onCancel)
             .buttonStyle(Registration.UI.MediumSecondaryButtonStyle())
@@ -223,6 +309,7 @@ private struct PreviewView: View {
                 onRefreshButtonPressed: {},
             ),
             onCancel: {},
+            onShowOnComputer: {},
         )
         .padding(.horizontal, 16)
     }
